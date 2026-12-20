@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmoss Smm</title>
+  <style>
+    :root {
+      --bg: #0c0a18;
+      --surface: #151226;
+      --surface-2: #1f1a36;
+      --border: rgba(167, 139, 250, 0.22);
+      --text: #f5f3ff;
+      --muted: #a5a0c2;
+      --primary: #8b5cf6;
+      --primary-2: #7c3aed;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --card-grad: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 100%);
+    }
+
+    body.light {
+      --bg: #f3f1fa;
+      --surface: #ffffff;
+      --surface-2: #ece8f8;
+      --border: rgba(109, 40, 217, 0.18);
+      --text: #161229;
+      --muted: #5b5575;
+      --primary: #7c3aed;
+      --primary-2: #6d28d9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+    }
+
+    .app { max-width: 520px; margin: 0 auto; padding: 14px 14px 24px; }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px 14px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--surface-2); border: 1.5px solid var(--primary);
+      display: grid; place-items: center; font-weight: 800; color: var(--primary);
+      overflow: hidden;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title { font-weight: 800; font-size: 1.05rem; }
+    .pill {
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); padding: 6px 12px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .balance-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px;
+    }
+    .label-sm { font-size: 0.75rem; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+    .balance-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+    .balance-val span { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+
+    .btn {
+      background: var(--primary); color: #fff; border: none;
+      border-radius: 14px; padding: 12px 16px; font-weight: 700;
+      cursor: pointer; font-size: 0.95rem; transition: 0.15s;
+    }
+    .btn:hover { background: var(--primary-2); }
+    .btn-sm { padding: 9px 14px; border-radius: 12px; font-size: 0.88rem; }
+    .btn-ghost {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    .btn-success { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .banner {
+      background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 60%, #4f46e5 100%);
+      border-radius: 20px; padding: 18px; color: #fff; margin-bottom: 16px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      background: rgba(255,255,255,0.16); padding: 5px 10px;
+      border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 10px; }
+    .sec-title { font-size: 1.05rem; font-weight: 800; }
+    .link-btn { background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+
+    .svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .svc-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px; cursor: pointer; transition: 0.15s;
+    }
+    .svc-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .svc-thumb {
+      width: 100%; height: 84px; border-radius: 12px;
+      background: var(--surface-2); display: grid; place-items: center;
+      font-size: 1.8rem; margin-bottom: 8px; overflow: hidden;
+    }
+    .svc-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .svc-name { font-weight: 700; font-size: 0.92rem; }
+    .svc-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    /* Payment card */
+    .bank-card {
+      background: var(--card-grad); border-radius: 20px; padding: 18px;
+      color: #fff; margin: 12px 0 16px;
+    }
+    .bank-num { font-size: 1.2rem; font-weight: 800; letter-spacing: 1px; margin: 10px 0; }
+    .bank-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Profile */
+    .profile-top { text-align: center; }
+    .avatar-ring {
+      width: 92px; height: 92px; margin: 0 auto 10px; border-radius: 50%;
+      padding: 4px; background: var(--primary);
+    }
+    .avatar-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+    .secret-brand {
+      display: inline-block; font-size: 1.35rem; font-weight: 800;
+      cursor: pointer; user-select: none; padding: 4px 10px; border-radius: 10px;
+    }
+    .handle-pill {
+      display: inline-block; margin-top: 6px; padding: 6px 12px;
+      border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 0.85rem;
+    }
+
+    /* Tabs & Inputs */
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 13px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; font-size: 0.92rem;
+    }
+    .upload-box {
+      border: 1.5px dashed var(--border); border-radius: 14px; padding: 16px;
+      text-align: center; cursor: pointer; color: var(--muted); font-size: 0.9rem;
+    }
+
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 10px;
+    }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .badge-ok { background: rgba(34,197,94,0.18); color: #86efac; }
+    .badge-wait { background: rgba(234,179,8,0.18); color: #fde047; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: 10px;
+      width: min(500px, calc(100% - 20px));
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 6px; display: flex; justify-content: space-around; gap: 4px;
+      z-index: 50;
+    }
+    .nav-btn {
+      flex: 1; background: none; border: none; color: var(--muted);
+      padding: 8px 4px; border-radius: 18px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 0.72rem; font-weight: 700;
+    }
+    .nav-btn.active { background: var(--primary); color: #fff; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+      display: none; place-items: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%; max-width: 420px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 20px; padding: 18px;
+    }
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: var(--primary); color: #fff; padding: 10px 16px;
+      border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+      display: none; z-index: 200;
+    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="app">
+    <div class="topbar">
+      <div class="brand-row">
+        <div class="brand-logo" id="topLogo">CS</div>
+        <div class="brand-title" id="topTitle">Cosmoss Smm</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="pill" onclick="toggleTheme()">🌙 / ☀️</button>
+      </div>
+    </div>
+
+    <!-- ASOSIY -->
+    <section id="view-home">
+      <div class="card">
+        <div class="label-sm">Salom 👋</div>
+        <div style="font-size:1.25rem; font-weight:800; margin:2px 0 12px;" id="homeUser">Admin</div>
+        <div class="balance-box">
+          <div>
+            <div class="label-sm">Balans</div>
+            <div class="balance-val"><span id="balHome">0</span> <span>so'm</span></div>
+          </div>
+          <button class="btn btn-sm" onclick="switchTab('deposit')">+ To'ldirish</button>
+        </div>
+      </div>
+
+      <div class="row-2" style="margin-bottom:14px;">
+        <button class="btn btn-ghost" onclick="switchTab('orders')">🎟 Promokodlar</button>
+        <button class="btn btn-ghost" onclick="openSupport()">🎧 Yordam</button>
+      </div>
+
+      <div class="banner" id="heroBanner">
+        <div style="font-size:1.3rem; font-weight:800;">Cosmoss Smm tez va ishonchli</div>
+        <p style="font-size:0.9rem; opacity:0.92; margin-top:4px;">
+          Ijtimoiy tarmoq xizmatlari va virtual nomerlar bir necha daqiqada
+        </p>
+        <div class="chips">
+          <span class="chip">⚡ Tez yetkazish</span>
+          <span class="chip">🛡 Xavfsiz</span>
+          <span class="chip">💸 Hamyonbop narx</span>
+          <span class="chip">💬 24/7 yordam</span>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title">Mashhur xizmatlar</div>
+        <button class="link-btn" onclick="switchTab('services')">Hammasi</button>
+      </div>
+      <div class="svc-grid" id="homeServices"></div>
+    </section>
+
+    <!-- XIZMATLAR (O'YINLAR O'RNIGA + NOMER OLISH) -->
+    <section id="view-services" class="hidden">
+      <div class="sec-head">
+        <div class="sec-title">Xizmatlar va Nomer olish</div>
+      </div>
+      <div class="tabs" id="catTabs">
+        <button class="tab-btn active" onclick="setCat('all', this)">Barchasi</button>
+        <button class="tab-btn" onclick="setCat('smm', this)">SMM</button>
+        <button class="tab-btn" onclick="setCat('number', this)">Nomer olish</button>
+        <button class="tab-btn" onclick="setCat('tg', this)">Telegram</button>
+      </div>
+      <div class="svc-grid" id="allServices"></div>
+    </section>
+
+    <!-- TO'LDIRISH -->
+    <section id="view-deposit" class="hidden">
+      <div class="card">
+        <div class="label-sm">Balans</div>
+        <div class="balance-val"><span id="balDeposit">0</span> <span>so'm</span></div>
+      </div>
+
+      <div class="sec-title">To'lov usuli</div>
+      <div class="row-2" style="margin-top:8px;">
+        <button class="btn btn-ghost" id="payHumoBtn" onclick="selectPayMethod('HUMO')">💳 Humo Karta</button>
+        <button class="btn btn-ghost" id="payPaynetBtn" onclick="selectPayMethod('PAYNET')">📲 Paynet Karta</button>
+      </div>
+
+      <div class="bank-card">
+        <div style="display:flex; justify-content:space-between; font-weight:700;">
+          <span id="cardMethodLabel">HUMO</span>
+          <span id="cardMinLabel">Min: 1 000 so'm</span>
+        </div>
+        <div class="label-sm" style="color:rgba(255,255,255,0.8); margin-top:10px;">Karta raqami</div>
+        <div class="bank-num" id="cardNumberDisplay">9860 3501 4664 1146</div>
+        <div class="bank-foot">
+          <div>
+            <div class="label-sm" style="color:rgba(255,255,255,0.8);">Egasi</div>
+            <div style="font-weight:700;" id="cardHolderDisplay">Perizat Joldasbaeva</div>
+          </div>
+          <button class="btn btn-sm" style="background:#fff; color:#0f172a;" onclick="copyCard()">📋 Nusxa</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label>To'langan summa (so'm)</label>
+          <input type="number" id="depositAmount" value="1000" min="1000" />
+        </div>
+        <div class="field">
+          <label>To'lov cheki (rasm yoki PDF)</label>
+          <div class="upload-box" onclick="document.getElementById('receiptFile').click()">
+            <span id="receiptLabel">⬆️ Chek faylini tanlang</span>
+            <input type="file" id="receiptFile" accept="image/*,.pdf" class="hidden" onchange="onReceiptChange(this)" />
+          </div>
+        </div>
+        <button class="btn" style="width:100%;" onclick="submitDeposit()">Chek va summani yuborish</button>
+      </div>
+    </section>
+
+    <!-- BUYURTMALAR -->
+    <section id="view-orders" class="hidden">
+      <div class="row-2" style="margin-bottom:12px;">
+        <button class="tab-btn active" id="subOrdersBtn" onclick="toggleOrderTab('orders')">Buyurtmalar</button>
+        <button class="tab-btn" id="subTxBtn" onclick="toggleOrderTab('tx')">Tranzaksiyalar</button>
+      </div>
+      <div id="ordersList"></div>
+      <div id="txList" class="hidden"></div>
+    </section>
+
+    <!-- PROFIL -->
+    <section id="view-profile" class="hidden">
+      <div class="card profile-top">
+        <div class="avatar-ring"><img id="profileAvatar" src="" alt="Avatar" /></div>
+        <div class="secret-brand" id="secretBrand" onclick="handleSecretTap()">Cosmoss Smm</div>
+        <div style="font-size:0.85rem; color:var(--muted);" id="profileAdminName">Admin</div>
+        <div class="handle-pill" id="profileHandle">@zholdasbaev17 ID: 1669598370</div>
+
+        <div class="balance-box" style="margin-top:14px; text-align:left;">
+          <div>
+            <div class="label-sm">Balans</div>
+            <div class="balance-val"><span id="balProfile">0</span> <span>so'm</span></div>
+          </div>
+          <button class="btn btn-sm" onclick="switchTab('deposit')">+ To'ldirish</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;">Telefon raqam</div>
+        <div style="color:var(--muted); margin:4px 0 12px;" id="profilePhone">+998911882103</div>
+        <button class="btn btn-ghost" style="width:100%;" onclick="openEditProfile()">Profilni tahrirlash</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:8px;">Promokodlar</div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="promoInput" placeholder="Kodingiz bo'lsa kiriting" />
+          <button class="btn btn-sm" onclick="applyPromo()">Qo'llash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PANEL -->
+    <section id="view-admin" class="hidden">
+      <div class="sec-head">
+        <div class="sec-title">Admin panel</div>
+        <button class="btn btn-sm btn-ghost" onclick="exitAdmin()">Chiqish</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="admTabPending" onclick="setAdminTab('pending')">Kutilayotgan</button>
+        <button class="tab-btn" id="admTabServices" onclick="setAdminTab('services')">Xizmatlar</button>
+        <button class="tab-btn" id="admTabImages" onclick="setAdminTab('images')">Rasmlar</button>
+        <button class="tab-btn" id="admTabPayment" onclick="setAdminTab('payment')">To'lov</button>
+      </div>
+
+      <div id="admPending"></div>
+
+      <div id="admServices" class="hidden">
+        <div class="card">
+          <div style="font-weight:700; margin-bottom:10px;">Yangi xizmat qo'shish</div>
+          <div class="field"><input id="newSvcName" placeholder="Nomi (masalan: Virtual nomer +7)" /></div>
+          <div class="field">
+            <select id="newSvcCat">
+              <option value="smm">SMM</option>
+              <option value="number">Nomer olish</option>
+              <option value="tg">Telegram</option>
+            </select>
+          </div>
+          <div class="field"><input type="number" id="newSvcPrice" placeholder="Narxi (so'm)" /></div>
+          <div class="field"><input id="newSvcEmoji" placeholder="Emoji (masalan: 📱)" value="✨" /></div>
+          <button class="btn" style="width:100%;" onclick="addService()">Qo'shish</button>
+        </div>
+        <div id="admServiceList"></div>
+      </div>
+
+      <div id="admImages" class="hidden">
+        <div class="card">
+          <div class="field">
+            <label>Ilova logotipi (URL)</label>
+            <input id="imgLogoInput" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>Avatar rasmi (URL)</label>
+            <input id="imgAvatarInput" placeholder="https://..." />
+          </div>
+          <button class="btn" style="width:100%;" onclick="saveImages()">Rasmlarni saqlash</button>
+        </div>
+      </div>
+
+      <div id="admPayment" class="hidden">
+        <div class="card">
+          <div class="field">
+            <label>HUMO karta (16 ta raqam)</label>
+            <input id="admHumoNum" maxlength="19" />
+          </div>
+          <div class="field">
+            <label>HUMO egasi</label>
+            <input id="admHumoHolder" />
+          </div>
+          <div class="field">
+            <label>PAYNET karta (16 ta raqam)</label>
+            <input id="admPaynetNum" maxlength="19" />
+          </div>
+          <div class="field">
+            <label>PAYNET egasi</label>
+            <input id="admPaynetHolder" />
+          </div>
+          <div class="field">
+            <label>Eng kam summa (so'm)</label>
+            <input type="number" id="admMinSum" />
+          </div>
+          <div class="field">
+            <label>Admin Telegram username</label>
+            <input id="admTgUser" placeholder="@username" />
+          </div>
+          <button class="btn" style="width:100%;" onclick="savePaymentSettings()">Saqlash</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠<span>Asosiy</span></button>
+    <button class="nav-btn" data-tab="services" onclick="switchTab('services')">⚡<span>Xizmatlar</span></button>
+    <button class="nav-btn" data-tab="deposit" onclick="switchTab('deposit')">💳<span>To'ldirish</span></button>
+    <button class="nav-btn" data-tab="orders" onclick="switchTab('orders')">🕒<span>Buyurtma</span></button>
+    <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">👤<span>Profil</span></button>
+    <button class="nav-btn hidden" id="navAdminBtn" data-tab="admin" onclick="switchTab('admin')">⚙️<span>Admin</span></button>
+  </nav>
+
+  <!-- PIN MODAL -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal">
+      <div style="font-weight:800; font-size:1.1rem; margin-bottom:6px;">Admin PIN kod</div>
+      <div style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">Admin panelga kirish uchun 4 xonali PIN kiriting</div>
+      <input type="password" id="pinInput" maxlength="4" placeholder="••••" style="margin-bottom:12px; text-align:center; letter-spacing:8px; font-size:1.2rem;" />
+      <div class="row-2">
+        <button class="btn btn-ghost" onclick="closePinModal()">Bekor</button>
+        <button class="btn" onclick="checkPin()">Kirish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER MODAL -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal">
+      <div style="font-weight:800; font-size:1.1rem;" id="orderModalTitle">Xizmat</div>
+      <div style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;" id="orderModalMeta"></div>
+      <div class="field">
+        <label id="orderTargetLabel">Havola / Username / Nomer</label>
+        <input id="orderTargetInput" placeholder="@username yoki +7..." />
+      </div>
+      <div class="field">
+        <label>Miqdor</label>
+        <input type="number" id="orderQtyInput" value="1" min="1" />
+      </div>
+      <div class="row-2">
+        <button class="btn btn-ghost" onclick="closeOrderModal()">Yopish</button>
+        <button class="btn" onclick="confirmOrder()">Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "0303";
+    const STORAGE_KEY = "cosmoss_smm_state_v1";
+
+    const defaultState = {
+      balance: 9999990000,
+      adminUnlocked: false,
+      theme: "dark",
+      profile: {
+        name: "Admin",
+        handle: "@zholdasbaev17 ID: 1669598370",
+        phone: "+998911882103",
+        avatar: "",
+        logo: ""
+      },
+      payment: {
+        method: "HUMO",
+        humoNum: "9860 3501 4664 1146",
+        humoHolder: "Perizat Joldasbaeva",
+        paynetNum: "9860 3501 4664 1146",
+        paynetHolder: "Perizat Joldasbaeva",
+        minSum: 1000,
+        tgUser: "@admin"
+      },
+      services: [
+        { id: 1, name: "Instagram Obunachi", cat: "smm", price: 18000, emoji: "📸" },
+        { id: 2, name: "Telegram Stars", cat: "tg", price: 25000, emoji: "⭐" },
+        { id: 3, name: "Telegram Premium", cat: "tg", price: 42000, emoji: "👑" },
+        { id: 4, name: "Nomer olish (UZ/RU)", cat: "number", price: 15000, emoji: "📱" },
+        { id: 5, name: "TikTok Ko'rishlar", cat: "smm", price: 9000, emoji: "🎵" },
+        { id: 6, name: "Virtual Nomer (US)", cat: "number", price: 22000, emoji: "🌐" }
+      ],
+      orders: [
+        { id: "ORD-101", title: "Telegram Stars", target: "@cosmoss", sum: 25000, status: "Bajarildi", date: "20.12.2026" }
+      ],
+      transactions: [
+        { id: "TX-1", title: "Boshlang'ich balans", delta: 9999990000, date: "20.12.2026" }
+      ],
+      pendingDeposits: []
+    };
+
+    let state = loadState();
+    let secretTaps = 0;
+    let secretTimer = null;
+    let activeCat = "all";
+    let activeService = null;
+    let receiptName = "";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function fmt(n) {
+      return Number(n || 0).toLocaleString("ru-RU").replace(/,/g, " ");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+    }
+
+    function switchTab(tab) {
+      if (tab === "admin" && !state.adminUnlocked) {
+        openPinModal();
+        return;
+      }
+      ["home", "services", "deposit", "orders", "profile", "admin"].forEach(id => {
+        document.getElementById("view-" + id).classList.toggle("hidden", id !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+    }
+
+    function handleSecretTap() {
+      secretTaps += 1;
+      clearTimeout(secretTimer);
+      secretTimer = setTimeout(() => { secretTaps = 0; }, 1600);
+      if (secretTaps >= 5) {
+        secretTaps = 0;
+        openPinModal();
+      } else {
+        showToast(`Admin PIN uchun yana ${5 - secretTaps} marta bosing`);
+      }
+    }
+
+    function openPinModal() {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinModal").classList.add("open");
+      setTimeout(() => document.getElementById("pinInput").focus(), 50);
+    }
+    function closePinModal() {
+      document.getElementById("pinModal").classList.remove("open");
+    }
+    function checkPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        state.adminUnlocked = true;
+        closePinModal();
+        saveState();
+        switchTab("admin");
+        showToast("Admin panel ochildi");
+      } else {
+        showToast("PIN noto'g'ri");
+      }
+    }
+    function exitAdmin() {
+      state.adminUnlocked = false;
+      saveState();
+      switchTab("profile");
+    }
+
+    function setCat(cat, el) {
+      activeCat = cat;
+      document.querySelectorAll("#catTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      renderServices();
+    }
+
+    function renderServices() {
+      const homeEl = document.getElementById("homeServices");
+      const allEl = document.getElementById("allServices");
+
+      const cardHtml = (s) => `
+        <div class="svc-card" onclick="openOrderModal(${s.id})">
+          <div class="svc-thumb">${s.emoji || "✨"}</div>
+          <div class="svc-name">${s.name}</div>
+          <div class="svc-meta">${fmt(s.price)} so'm</div>
+        </div>
+      `;
+
+      homeEl.innerHTML = state.services.slice(0, 4).map(cardHtml).join("");
+      const filtered = activeCat === "all" ? state.services : state.services.filter(s => s.cat === activeCat);
+      allEl.innerHTML = filtered.map(cardHtml).join("") || `<div class="card">Xizmat topilmadi</div>`;
+    }
+
+    function openOrderModal(id) {
+      activeService = state.services.find(s => s.id === id);
+      if (!activeService) return;
+      document.getElementById("orderModalTitle").textContent = activeService.name;
+      document.getElementById("orderModalMeta").textContent = `Narxi: ${fmt(activeService.price)} so'm`;
+      document.getElementById("orderTargetLabel").textContent =
+        activeService.cat === "number" ? "Davlat / Ilova (masalan: WhatsApp UZ)" : "Havola yoki @username";
+      document.getElementById("orderQtyInput").value = 1;
+      document.getElementById("orderModal").classList.add("open");
+    }
+    function closeOrderModal() {
+      document.getElementById("orderModal").classList.remove("open");
+    }
+
+    function confirmOrder() {
+      if (!activeService) return;
+      const target = document.getElementById("orderTargetInput").value.trim() || "Ko'rsatilmadi";
+      const qty = Math.max(1, Number(document.getElementById("orderQtyInput").value) || 1);
+      const total = activeService.price * qty;
+
+      if (state.balance < total) {
+        showToast("Balans yetarli emas");
+        return;
+      }
+
+      state.balance -= total;
+      const id = "ORD-" + Math.floor(1000 + Math.random() * 9000);
+      const date = new Date().toLocaleDateString("uz-UZ");
+      state.orders.unshift({ id, title: `${activeService.name} x${qty}`, target, sum: total, status: "Bajarildi", date });
+      state.transactions.unshift({ id: "TX-" + Date.now(), title: activeService.name, delta: -total, date });
+      closeOrderModal();
+      saveState();
+      showToast("Buyurtma qabul qilindi");
+    }
+
+    function selectPayMethod(method) {
+      state.payment.method = method;
+      saveState();
+    }
+
+    function copyCard() {
+      const num = state.payment.method === "HUMO" ? state.payment.humoNum : state.payment.paynetNum;
+      navigator.clipboard?.writeText(num.replace(/\s+/g, ""));
+      showToast("Karta raqami nusxalandi");
+    }
+
+    function onReceiptChange(input) {
+      receiptName = input.files?.[0]?.name || "";
+      document.getElementById("receiptLabel").textContent = receiptName ? `✅ ${receiptName}` : "⬆️ Chek faylini tanlang";
+    }
+
+    function submitDeposit() {
+      const amount = Number(document.getElementById("depositAmount").value || 0);
+      if (amount < Number(state.payment.minSum || 1000)) {
+        showToast(`Min summa: ${fmt(state.payment.minSum)} so'm`);
+        return;
+      }
+      state.pendingDeposits.unshift({
+        id: "DEP-" + Math.floor(1000 + Math.random() * 9000),
+        method: state.payment.method,
+        amount,
+        receipt: receiptName || "Chek biriktirilmagan",
+        date: new Date().toLocaleDateString("uz-UZ")
+      });
+      receiptName = "";
+      document.getElementById("receiptLabel").textContent = "⬆️ Chek faylini tanlang";
+      saveState();
+      showToast("So'rov Admin panelga yuborildi");
+    }
+
+    function toggleOrderTab(mode) {
+      document.getElementById("ordersList").classList.toggle("hidden", mode !== "orders");
+      document.getElementById("txList").classList.toggle("hidden", mode !== "tx");
+      document.getElementById("subOrdersBtn").classList.toggle("active", mode === "orders");
+      document.getElementById("subTxBtn").classList.toggle("active", mode === "tx");
+    }
+
+    function openEditProfile() {
+      const name = prompt("Ismingiz:", state.profile.name);
+      if (name) state.profile.name = name.trim();
+      const phone = prompt("Telefon raqam:", state.profile.phone);
+      if (phone) state.profile.phone = phone.trim();
+      saveState();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      if (!code) return;
+      if (code === "COSMOSS10") {
+        state.balance += 50000;
+        state.transactions.unshift({ id: "TX-" + Date.now(), title: "Promokod COSMOSS10", delta: 50000, date: new Date().toLocaleDateString("uz-UZ") });
+        document.getElementById("promoInput").value = "";
+        saveState();
+        showToast("+50 000 so'm qo'shildi");
+      } else {
+        showToast("Promokod topilmadi (sinab ko'ring: COSMOSS10)");
+      }
+    }
+
+    function openSupport() {
+      const u = (state.payment.tgUser || "@admin").replace(/^@/, "");
+      window.open(`https://t.me/${u}`, "_blank", "noopener");
+    }
+
+    function setAdminTab(tab) {
+      ["pending", "services", "images", "payment"].forEach(t => {
+        document.getElementById("adm" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+        document.getElementById("admTab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      });
+    }
+
+    function approveDeposit(id) {
+      const idx = state.pendingDeposits.findIndex(d => d.id === id);
+      if (idx === -1) return;
+      const dep = state.pendingDeposits[idx];
+      state.balance += dep.amount;
+      state.transactions.unshift({ id: "TX-" + Date.now(), title: `To'lov (${dep.method})`, delta: dep.amount, date: dep.date });
+      state.pendingDeposits.splice(idx, 1);
+      saveState();
+      showToast("To'lov tasdiqlandi");
+    }
+
+    function rejectDeposit(id) {
+      state.pendingDeposits = state.pendingDeposits.filter(d => d.id !== id);
+      saveState();
+      showToast("So'rov rad etildi");
+    }
+
+    function addService() {
+      const name = document.getElementById("newSvcName").value.trim();
+      const cat = document.getElementById("newSvcCat").value;
+      const price = Number(document.getElementById("newSvcPrice").value || 0);
+      const emoji = document.getElementById("newSvcEmoji").value.trim() || "✨";
+      if (!name || price <= 0) return showToast("Nomi va narxni kiriting");
+      state.services.unshift({ id: Date.now(), name, cat, price, emoji });
+      document.getElementById("newSvcName").value = "";
+      document.getElementById("newSvcPrice").value = "";
+      saveState();
+      showToast("Xizmat qo'shildi");
+    }
+
+    function deleteService(id) {
+      state.services = state.services.filter(s => s.id !== id);
+      saveState();
+    }
+
+    function saveImages() {
+      state.profile.logo = document.getElementById("imgLogoInput").value.trim();
+      state.profile.avatar = document.getElementById("imgAvatarInput").value.trim();
+      saveState();
+      showToast("Rasmlar saqlandi");
+    }
+
+    function savePaymentSettings() {
+      state.payment.humoNum = document.getElementById("admHumoNum").value.trim();
+      state.payment.humoHolder = document.getElementById("admHumoHolder").value.trim();
+      state.payment.paynetNum = document.getElementById("admPaynetNum").value.trim();
+      state.payment.paynetHolder = document.getElementById("admPaynetHolder").value.trim();
+      state.payment.minSum = Number(document.getElementById("admMinSum").value || 1000);
+      state.payment.tgUser = document.getElementById("admTgUser").value.trim();
+      saveState();
+      showToast("To'lov sozlamalari saqlandi");
+    }
+
+    function renderAll() {
+      document.body.classList.toggle("light", state.theme === "light");
+      document.getElementById("navAdminBtn").classList.toggle("hidden", !state.adminUnlocked);
+
+      const balText = fmt(state.balance);
+      document.getElementById("balHome").textContent = balText;
+      document.getElementById("balDeposit").textContent = balText;
+      document.getElementById("balProfile").textContent = balText;
+
+      document.getElementById("homeUser").textContent = state.profile.name;
+      document.getElementById("profileAdminName").textContent = state.profile.name;
+      document.getElementById("profileHandle").textContent = state.profile.handle;
+      document.getElementById("profilePhone").textContent = state.profile.phone;
+
+      const logoEl = document.getElementById("topLogo");
+      logoEl.innerHTML = state.profile.logo ? `<img src="${state.profile.logo}" alt="Logo" />` : "CS";
+      const avEl = document.getElementById("profileAvatar");
+      avEl.src = state.profile.avatar || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='100%25' height='100%25' fill='%232e1065'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-size='44' font-family='sans-serif'%3ECS%3C/text%3E%3C/svg%3E";
+
+      const isHumo = state.payment.method === "HUMO";
+      document.getElementById("cardMethodLabel").textContent = isHumo ? "HUMO" : "PAYNET";
+      document.getElementById("cardMinLabel").textContent = `Min: ${fmt(state.payment.minSum)} so'm`;
+      document.getElementById("cardNumberDisplay").textContent = isHumo ? state.payment.humoNum : state.payment.paynetNum;
+      document.getElementById("cardHolderDisplay").textContent = isHumo ? state.payment.humoHolder : state.payment.paynetHolder;
+
+      renderServices();
+
+      document.getElementById("ordersList").innerHTML = state.orders.map(o => `
+        <div class="list-item">
+          <div>
+            <div style="font-weight:700;">${o.title}</div>
+            <div class="svc-meta">${o.target} · ${o.date}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:700;">-${fmt(o.sum)} so'm</div>
+            <span class="badge badge-ok">${o.status}</span>
+          </div>
+        </div>
+      `).join("") || `<div class="card">Buyurtmalar yo'q</div>`;
+
+      document.getElementById("txList").innerHTML = state.transactions.map(t => `
+        <div class="list-item">
+          <div>
+            <div style="font-weight:700;">${t.title}</div>
+            <div class="svc-meta">${t.date}</div>
+          </div>
+          <div style="font-weight:800; color:${t.delta >= 0 ? '#86efac' : '#fca5a5'};">
+            ${t.delta >= 0 ? '+' : ''}${fmt(t.delta)} so'm
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("admPending").innerHTML = state.pendingDeposits.length
+        ? state.pendingDeposits.map(d => `
+          <div class="card">
+            <div style="font-weight:700;">${d.method} · ${fmt(d.amount)} so'm</div>
+            <div class="svc-meta">${d.receipt} · ${d.date}</div>
+            <div class="row-2" style="margin-top:10px;">
+              <button class="btn btn-sm btn-success" onclick="approveDeposit('${d.id}')">Tasdiqlash</button>
+              <button class="btn btn-sm btn-danger" onclick="rejectDeposit('${d.id}')">Rad etish</button>
+            </div>
+          </div>
+        `).join("")
+        : `<div class="card" style="text-align:center;">
+            <div style="font-weight:700; margin-bottom:4px;">Kutilayotgan so'rov yo'q</div>
+            <div class="svc-meta">Yangi chek va buyurtmalar shu yerda chiqadi</div>
+          </div>`;
+
+      document.getElementById("admServiceList").innerHTML = state.services.map(s => `
+        <div class="list-item">
+          <div>
+            <div style="font-weight:700;">${s.emoji} ${s.name}</div>
+            <div class="svc-meta">${s.cat} · ${fmt(s.price)} so'm</div>
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="deleteService(${s.id})">🗑</button>
+        </div>
+      `).join("");
+
+      document.getElementById("imgLogoInput").value = state.profile.logo || "";
+      document.getElementById("imgAvatarInput").value = state.profile.avatar || "";
+      document.getElementById("admHumoNum").value = state.payment.humoNum;
+      document.getElementById("admHumoHolder").value = state.payment.humoHolder;
+      document.getElementById("admPaynetNum").value = state.payment.paynetNum;
+      document.getElementById("admPaynetHolder").value = state.payment.paynetHolder;
+      document.getElementById("admMinSum").value = state.payment.minSum;
+      document.getElementById("admTgUser").value = state.payment.tgUser;
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
